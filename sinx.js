@@ -6,6 +6,7 @@ class Sinx {
   here() { return this.p ? this.p.time() : this.S.pos; }
   state(force) { return { t: 'state', rev: this.S.rev, src: this.S.src, playing: this.S.playing, pos: this.here(), force: !!force }; }
   setSrc(src) { this.p = null; this.S = { rev: this.S.rev + 1, src, playing: false, pos: 0 }; this.peerWait = this.linked && src.type === 'file'; this.mine = false; this.send(this.state()); this.on('src', src); }
+  clear() { this.p = null; this.S = { rev: this.S.rev, src: null, playing: false, pos: 0 }; this.mine = this.peerWait = this.blocked = false; this.pend = 0; }
   ready(p) { this.p = p; this.blocked = false; this.bufAt = 0; this.drive(this.S.pos); this.wait(false); this.send({ t: 'ask' }); this.on('change'); }
   drive(target) {
     const p = this.p; if (!p) return; const w = this.want; this.target = target;

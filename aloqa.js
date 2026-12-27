@@ -1,11 +1,12 @@
-// Ikki kishini ulaydi. Tanishish: ikkita ochiq MQTT server (biri ishlamasa, ikkinchisi), hammasi zal kodi bilan shifrlangan (AES-GCM).
+// Ikki kishini ulaydi. Tanishish: uchta ochiq MQTT server (biri ishlasa yetadi), hammasi zal kodi bilan shifrlangan (AES-GCM).
 // Keyin to'g'ridan-to'g'ri WebRTC: xabarlar va ovoz. WebRTC chiqmasa, pauza va chat shu serverlar orqali ketaveradi, faqat ovoz bo'lmaydi.
-const SERVERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+const SERVERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io/mqtt'];
 const enc = new TextEncoder(), dec = new TextDecoder();
+const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 class Mqtt {
   constructor(url, topic, on) { Object.assign(this, { url, topic, on, ok: false, dead: false, wait: 1000 }); this.open(); }
   open() {
-    const w = this.w = new WebSocket(this.url, 'mqtt'); w.binaryType = 'arraybuffer'; this.buf = new Uint8Array(0); const z = setTimeout(() => w.close(), 12000);
+    const w = this.w = new WebSocket(this.url, 'mqtt'); w.binaryType = 'arraybuffer'; this.buf = new Uint8Array(0); const z = setTimeout(() => w.close(), 25000);
     w.onopen = () => this.pkt(0x10, [...this.str('MQTT'), 4, 2, 0, 40, ...this.str('bk' + Math.random().toString(36).slice(2, 14))]);
     w.onmessage = (e) => { const d = new Uint8Array(e.data), b = new Uint8Array(this.buf.length + d.length); b.set(this.buf); b.set(d, this.buf.length); this.buf = b; this.read(() => clearTimeout(z)); };
     w.onclose = () => { clearTimeout(z); clearInterval(this.ka); this.ok = false; if (!this.dead) { setTimeout(() => !this.dead && this.open(), this.wait); this.wait = Math.min(this.wait * 1.6, 8000); } };
@@ -50,7 +51,7 @@ class Aloqa {
   drop() { this.pc?.close(); this.pc = this.dc = null; }
 
   make() {
-    this.drop(); const pc = this.pc = new RTCPeerConnection({ iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] });
+    this.drop(); const pc = this.pc = new RTCPeerConnection({ iceServers: ICE });
     pc.ontrack = (e) => this.h.voice(new MediaStream([e.track])); pc.onconnectionstatechange = () => { if (pc !== this.pc) return; const s = pc.connectionState; if (s === 'connected') this.fails = 0; if (s === 'failed') { this.dc = null; this.callAt = 0; } this.h.rtc(s); };
     pc.ondatachannel = (e) => this.chan(e.channel); return pc;
   }
