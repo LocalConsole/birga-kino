@@ -1,6 +1,6 @@
-// Ikki kishini ulaydi. Tanishish: uchta ochiq MQTT server (biri ishlasa yetadi), hammasi zal kodi bilan shifrlangan (AES-GCM).
+// Ikki kishini ulaydi. Tanishish: to'rtta ochiq MQTT server (biri ishlasa yetadi), hammasi zal kodi bilan shifrlangan (AES-GCM).
 // Keyin to'g'ridan-to'g'ri WebRTC: xabarlar va ovoz. WebRTC chiqmasa, pauza va chat shu serverlar orqali ketaveradi, faqat ovoz bo'lmaydi.
-const SERVERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io/mqtt'];
+const SERVERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://broker-cn.emqx.io:8084/mqtt'];
 const enc = new TextEncoder(), dec = new TextDecoder();
 const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 class Mqtt {
