@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Кино вдвоём</title>
+<meta name="description" content="Смотрите фильм вместе на расстоянии: общая пауза, голос и чат.">
+<meta property="og:title" content="Вас зовут в кино"><meta property="og:description" content="Откройте ссылку, и фильм пойдёт у вас двоих одновременно.">
+<meta name="theme-color" content="#2b0d12"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b0d12'/><rect x='4' y='11' width='11' height='10' rx='2' fill='%23f7ead0'/><rect x='17' y='11' width='11' height='10' rx='2' fill='%23ffb629'/></svg>">
+<link rel="stylesheet" href="font/rubik.css"><link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<main id="home">
+  <header><b class="logo" data-t="title"></b><div class="lang"><button data-l="ru">Ру</button><button data-l="uz">O‘z</button></div></header>
+  <section class="intro"><div><h1 data-t="h1"></h1><p data-t="lead"></p></div>
+    <form id="join" class="ticket"><div class="main"><h2 id="tt"></h2><label><span data-t="name"></span><input id="nm" maxlength="24" autocomplete="nickname" required></label><button class="go" id="goB"></button></div><div class="stub"><span data-t="seat"></span><b>1 + 1</b></div></form></section>
+  <ol class="steps"><li data-t="st1"></li><li data-t="st2"></li><li data-t="st3"></li></ol>
+</main>
+<main id="room" hidden>
+  <section class="hall">
+    <div class="screen" id="screen"><div id="pl"></div>
+      <div class="pick" id="pick"><h2 data-t="pickH" id="pickH"></h2><form id="ytF"><input id="yt" data-tp="ytP" inputmode="url" autocomplete="off"><button class="go" data-t="open"></button></form><label class="file"><input type="file" id="file" accept="video/*,.mkv"><span id="fileT" data-t="file"></span></label><button class="tm" id="timer" data-t="timer"></button><p id="pickN" data-t="fileN"></p></div>
+      <div class="hold" id="hold" hidden><p id="holdT"></p><button id="holdB"></button></div><div class="fly" id="fly" aria-hidden="true"></div><div class="pops" id="pops" aria-hidden="true"></div></div>
+    <div class="bar"><button id="play" class="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ppI" d=""/></svg><span id="ppT"></span></button><button class="sm" id="b10" data-ta="back">−10</button><button class="sm" id="f10" data-ta="fwd">+10</button><p id="stat" role="status"></p><button class="sm" id="mixB" data-ta="sound" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button class="sm" id="other" data-ta="other"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3zM3 9l2-5 16 0-1 5M9 4 7 9M15 4l-2 5"/></svg></button><button class="sm" id="full" data-ta="full"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+  </section>
+  <aside>
+    <div class="two"><div class="who" id="me"><i></i><b id="meN"></b><small id="meS"></small></div><div class="who" id="fr"><i></i><b id="frN"></b><small id="frS"></small></div></div>
+    <div class="mix" id="mix"><label id="vF"><span data-t="vFilm"></span><input type="range" min="0" max="100" id="volF"></label><label><span data-t="vFr"></span><input type="range" min="0" max="100" id="volV"></label></div>
+    <button class="mic" id="mic"></button>
+    <button class="inv" id="inv"><span data-t="invite"></span><b id="code"></b></button>
+    <div class="log" id="log" role="log"></div>
+    <div class="em" id="em"></div>
+    <form id="say"><input id="msg" maxlength="500" data-tp="msgP" autocomplete="off"><button class="go" data-t="sendB"></button></form>
+  </aside>
+</main>
+<audio id="voice" autoplay></audio>
+<script src="sinx.js?v=1"></script><script src="aloqa.js?v=1"></script><script src="app.js?v=1"></script>
+</body>
+</html>

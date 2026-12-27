@@ -1,0 +1,22 @@
+// node sinx.test.mjs: ikki soxta pleyer, kechikish 120 ms, biri sekin yuklaydi
+import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+const m = { exports: {} }; new Function('module', readFileSync('sinx.js', 'utf8'))(m); const Sinx = m.exports;
+for (const [u, id] of [['https://youtu.be/dQw4w9WgXcQ?si=1', 'dQw4w9WgXcQ'], ['youtube.com/watch?v=dQw4w9WgXcQ&t=5', 'dQw4w9WgXcQ'], ['https://m.youtube.com/shorts/t_WXf_6bzFY', 't_WXf_6bzFY'], ['https://evil.com/watch?v=dQw4w9WgXcQ', ''], ['javascript:alert(1)', '']]) assert.equal(Sinx.yt(u), id);
+assert.equal(Sinx.link(' https://a.uz/k.mp4 '), 'https://a.uz/k.mp4'); for (const u of ['http://a.uz/k.mp4', 'javascript:alert(1)', 'blob:https://a', 'kino']) assert.equal(Sinx.link(u), '');
+let T = 0; const q = [], now = () => T;
+const player = (lag) => { const o = { s: 'pause', x: 0, r: 1, until: 0, step: 0.06, act: () => (T < o.until ? 'buf' : o.s), time: () => o.x, dur: () => 6000, play() { if (o.s !== 'play') { o.s = 'play'; o.until = T + lag; } }, pause() { o.s = 'pause'; }, seek(t) { o.x = t; o.until = T + lag; }, rate(r) { o.r = r; }, go(dt) { if (o.act() === 'play') o.x += dt * o.r; } }; return o; };
+const mk = () => { const s = new Sinx({ now, send: (d) => s.o && q.push([T + 120, s.o, JSON.parse(JSON.stringify(d))]) }); return s; };
+const A = mk(), B = mk(); A.o = B; B.o = A; A.host = true; A.lat = B.lat = 0.12; A.linked = B.linked = true; const pa = player(100), pb = player(400);
+const run = (ms) => { for (const e = T + ms; T < e;) { T += 50; pa.go(0.05); pb.go(0.05); for (let i = 0; i < q.length;) if (q[i][0] <= T) { const [, s, d] = q.splice(i, 1)[0]; s.get(d); } else i++; if (T % 200 === 0) { A.poll(); B.poll(); } if (T % 2000 === 0) A.tick(); } };
+const near = (d, w) => assert(Math.abs(pa.x - pb.x) < d, `${w}: ${pa.x.toFixed(2)} ${pb.x.toFixed(2)}`), both = (s, w) => { assert.equal(pa.act(), s, w + ' A'); assert.equal(pb.act(), s, w + ' B'); };
+A.setSrc({ type: 'file', name: 'kino.mp4', dur: 6000 }); run(500); A.ready(pa); run(500); A.toggle(); run(3000); assert(pa.x < 1, 'do\'st tayyor bo\'lguncha kutadi'); 
+assert.equal(A.S.playing, true);
+B.ready(pb); run(9000); both('play', 'boshlandi'); near(0.2, 'boshlandi');
+pb.pause(); run(1500); both('pause', 'do\'st pauza bosdi'); near(0.4, 'pauza');
+pa.play(); run(5000); both('play', 'pleyerdan davom'); pa.seek(1200); run(6000); both('play', 'o\'tkazish'); near(0.3, 'o\'tkazish'); assert(pb.x > 1200);
+pb.until = T + 5000; run(3000); assert.equal(pa.act(), 'pause', 'do\'stniki qotsa kutadi'); run(12000); both('play', 'yana davom'); near(0.3, 'qotishdan keyin');
+pb.seek(3000); pb.until = T + 5000; run(1000); assert(pa.x >= 3000, 'yuklanmagan joyga birga o\'tadi'); run(12000); both('play', 'yuklangach'); near(0.3, 'yuklangach');
+pb.x += 1.2; B.last = pb.x; run(26000); near(0.15, 'farq tekislanadi'); assert.equal(pb.r, 1);
+B.jump(-10); run(5000); near(0.3, '10 s orqaga'); both('play', '10 s'); A.toggle(); run(2000); both('pause', 'oxirgi pauza');
+const r = A.S.rev; run(5000); assert.equal(A.S.rev, r, 'tinch turganda xabar yo\'q'); B.get({ t: 'state', rev: 99, pos: NaN }); B.get({ t: 'state', rev: 99, pos: 1, src: { type: 'yt', id: '"><img' } }); assert.equal(B.S.src.type, 'file');
+console.log('Hammasi joyida');

@@ -1,0 +1,121 @@
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const T = {
+  title: ['Кино вдвоём', 'Birga kino'], h1: ['Одно кино на двоих', 'Ikki kishiga bitta kino'], lead: ['Вы в разных местах, а фильм идёт одновременно. Один нажал паузу, остановилось у обоих.', 'Siz boshqa-boshqa joydasiz, film esa bir vaqtda ketadi. Bittangiz pauza bossa, ikkalangizda to‘xtaydi.'],
+  seat: ['места', 'joy'], make: ['Открыть зал', 'Zal ochish'], makeB: ['Позвать друга', 'Do‘stni chaqirish'], come: ['Вас позвали в кино', 'Sizni kinoga chaqirishdi'], comeB: ['Войти в зал', 'Zalga kirish'], name: ['Ваше имя', 'Ismingiz'],
+  st1: ['Откройте зал и отправьте ссылку другу', 'Zal oching va havolani do‘stingizga yuboring'], st2: ['Вставьте ссылку YouTube или откройте одинаковый файл у обоих', 'YouTube havolasini qo‘ying yoki ikkalangiz bir xil faylni oching'], st3: ['Включите микрофон и смотрите вместе', 'Mikrofonni yoqing va birga ko‘ring'],
+  pickH: ['Что смотрим?', 'Nima ko‘ramiz?'], ytP: ['Ссылка на YouTube или видео .mp4', 'YouTube yoki .mp4 video havolasi'], open: ['Открыть', 'Ochish'], file: ['Открыть файл с устройства', 'Qurilmadan fayl ochish'], fileN: ['Файл никуда не загружается. Такой же нужен и другу. Лучше всего MP4.', 'Fayl hech qayerga yuklanmaydi. Do‘stingizda ham shunday fayl bo‘lsin. MP4 eng yaxshisi.'],
+  same: ['Друг открыл файл «{x}». Откройте такой же у себя', 'Do‘stingiz «{x}» faylini ochdi. O‘zingizda ham shuni oching'], back: ['Назад на 10 секунд', '10 soniya orqaga'], fwd: ['Вперёд на 10 секунд', '10 soniya oldinga'], other: ['Другой фильм', 'Boshqa film'], full: ['На весь экран', 'Butun ekran'],
+  play: ['Пуск', 'Boshlash'], pause: ['Пауза', 'Pauza'], invite: ['Скопировать ссылку для друга', 'Do‘st uchun havolani nusxalash'], copied: ['Ссылка скопирована', 'Havola nusxalandi'], msgP: ['Сообщение', 'Xabar'], sendB: ['Отправить', 'Yuborish'],
+  friend: ['Друг', 'Do‘st'], in: ['в зале', 'zalda'], away: ['ещё не пришёл', 'hali kelmadi'], conn: ['подключаемся', 'ulanmoqda'], lost: ['связь пропала', 'aloqa uzildi'], micOn: ['Микрофон включён', 'Mikrofon yoqilgan'], micOff: ['Включить микрофон', 'Mikrofonni yoqish'], talk: ['микрофон включён', 'mikrofoni yoqiq'],
+  noMic: ['Нет доступа к микрофону. Разрешите его в настройках браузера.', 'Mikrofonga ruxsat yo‘q. Brauzer sozlamalarida ruxsat bering.'], head: ['В наушниках друг не услышит звук фильма дважды.', 'Quloqchinda do‘stingiz film ovozini ikki marta eshitmaydi.'],
+  wPeer: ['Ждём друга: у него загружается', 'Do‘stni kutyapmiz: unda yuklanmoqda'], wLost: ['Друг отключился, фильм ждёт', 'Do‘st uzildi, film kutib turibdi'], wMe: ['У вас загружается, друг ждёт', 'Sizda yuklanmoqda, do‘stingiz kutyapti'], wGo: ['Не ждать', 'Kutmaslik'], tap: ['Браузер ждёт вашего нажатия', 'Brauzer bosishingizni kutyapti'], tapB: ['Смотреть', 'Ko‘rish'],
+  sync: ['Идёт вместе', 'Birga ketmoqda'], solo: ['Друг ещё не вошёл. Отправьте ему ссылку.', 'Do‘stingiz hali kirmagan. Havolani yuboring.'], paused: ['Пауза у обоих', 'Ikkalangizda pauza'], came: ['{x} в зале', '{x} zalda'], left: ['{x}: связь пропала, ждём', '{x}: aloqa uzildi, kutyapmiz'], fullR: ['В этом зале уже двое', 'Bu zalda ikki kishi bor'], noNet: ['Не удаётся подключиться. Проверьте интернет.', 'Ulanib bo‘lmayapti. Internetni tekshiring.'],
+  sound: ['Громкость', 'Ovoz balandligi'], vFilm: ['Фильм', 'Film'], vFr: ['Голос друга', 'Do‘st ovozi'],
+  timer: ['Фильм на другом сайте', 'Film boshqa saytda'], tmN: ['Откройте фильм в другой вкладке. Нажмите «Пуск» здесь: на счёт «0» оба запускаете фильм. Пауза и перемотка видны и слышны обоим.', 'Filmni boshqa oynada oching. Bu yerda «Boshlash»ni bosing: «0» bo‘lganda ikkalangiz filmni yoqasiz. Pauza va o‘tkazish ikkalangizga ko‘rinadi va eshitiladi.'], tmGo: ['Включайте фильм', 'Filmni yoqing'], tmSt: ['Пауза. Остановите фильм', 'Pauza. Filmni to‘xtating'], tmAt: ['Поставьте фильм на это время', 'Filmni shu vaqtga qo‘ying'],
+  noVo: ['Голос через эту сеть не проходит. Пауза и чат работают, а позвонить можно в Telegram.', 'Bu tarmoqdan ovoz o‘tmayapti. Pauza va chat ishlaydi, ovoz uchun Telegram’dan qo‘ng‘iroq qiling.'],
+  badU: ['Нужна ссылка на YouTube или на сам видеофайл (https)', 'YouTube havolasi yoki video faylning o‘z havolasi kerak (https)'], badL: ['По этой ссылке открывается не само видео. Подойдёт ссылка на файл .mp4.', 'Bu havolada videoning o‘zi yo‘q. .mp4 faylga olib boradigan havola kerak.'], badF: ['Браузер не открывает этот файл. Попробуйте MP4.', 'Brauzer bu faylni ocholmadi. MP4 ni sinab ko‘ring.'], diffF: ['Длина файлов разная, фильм может не совпасть', 'Fayllar uzunligi har xil, film mos tushmasligi mumkin'], noE: ['Автор запретил показывать это видео на других сайтах', 'Muallif bu videoni boshqa saytlarda ko‘rsatishni taqiqlagan'], noV: ['Видео не найдено или закрыто', 'Video topilmadi yoki yopiq'],
+};
+const mem = { get(k) { try { return localStorage.getItem('bk-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('bk-' + k, v); } catch { /* xotira yopiq */ } } };
+const rnd = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+let lang = mem.get('lang') || (/^uz/.test(navigator.language) ? 'uz' : 'ru'), code = /^#([a-z0-9]{8,16})$/.exec(location.hash)?.[1] || '', invited = !!code;
+const t = (k, x) => T[k][lang === 'uz' ? 1 : 0].replace('{x}', x);
+const fr = { name: '', mic: false, st: 'away' }, sync = new Sinx({ send: (m) => send(m), on: (e, d) => (e === 'src' ? onSrc(d) : draw()) });
+
+function draw() {
+  const p = sync.p, S = sync.S, on = S.playing && !sync.peerWait; $('#play').disabled = $('#b10').disabled = $('#f10').disabled = !p; $('#other').hidden = !S.src; $('#inv').hidden = fr.st === 'in'; $('#room').classList.toggle('film', !!p && !picking); $('#full').hidden = !document.fullscreenEnabled;
+  $('#ppI').setAttribute('d', S.playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z'); $('#ppT').textContent = t(S.playing ? 'pause' : 'play'); $('#play').setAttribute('aria-label', t(S.playing ? 'pause' : 'play'));
+  $('#frN').textContent = fr.name || t('friend'); $('#frS').textContent = fr.st === 'in' ? t(fr.mic ? 'talk' : 'in') : t(fr.st); $('#fr').classList.toggle('on', fr.st === 'in'); $('#me').classList.add('on'); $('#meN').textContent = $('#nm').value; $('#meS').textContent = t(mic.on ? 'talk' : 'in');
+  $('#mic').textContent = t(mic.on ? 'micOn' : 'micOff'); $('#mic').setAttribute('aria-pressed', mic.on);
+  const h = !p ? '' : sync.blocked ? 'tap' : S.playing && sync.peerWait ? (sync.linked ? 'wPeer' : 'wLost') : ''; $('#hold').hidden = !h; if (h) { $('#holdT').textContent = t(h); $('#holdB').textContent = t(h === 'tap' ? 'tapB' : 'wGo'); }
+  $('#stat').textContent = !S.src || !p ? (sync.linked ? '' : t('solo')) : sync.mine && S.playing ? t('wMe') : !sync.linked ? t(fr.st === 'lost' ? 'wLost' : 'solo') : on ? t('sync') : S.playing ? '' : t('paused');
+  $('#pick').hidden = !!p && !picking; $('#pickH').textContent = S.src?.type === 'file' && !p ? t('same', S.src.name) : t('pickH');
+}
+function words() { document.documentElement.lang = lang; document.title = t('title'); $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-tp]').forEach((e) => { e.placeholder = t(e.dataset.tp); e.setAttribute('aria-label', t(e.dataset.tp)); }); $$('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta))); $$('[data-l]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang)); $('#tt').textContent = t(invited ? 'come' : 'make'); $('#goB').textContent = t(invited ? 'comeB' : 'makeB'); draw(); }
+function note(text, cls = 'sys') { const p = document.createElement('p'); p.className = cls; p.textContent = text; const l = $('#log'); l.append(p); while (l.children.length > 300) l.firstChild.remove(); l.scrollTop = l.scrollHeight; if (cls !== 'my' && document.fullscreenElement) { const q = document.createElement('p'); q.textContent = text; $('#pops').append(q); setTimeout(() => q.remove(), 6000); } }
+
+/* Pleyerlar */
+let picking = false, gen = 0;
+function videoPlayer(file) {
+  return new Promise((ok, no) => { const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'auto'; v.src = typeof file === 'string' ? file : URL.createObjectURL(file); let bad = false;
+    v.onloadedmetadata = () => (v.videoWidth ? ok({ el: v, step: 0.06, act: () => (bad ? 'none' : v.ended ? 'pause' : v.seeking || (!v.paused && v.readyState < 3) ? 'buf' : v.paused ? 'pause' : 'play'), time: () => v.currentTime, dur: () => v.duration, vol: (x) => { v.volume = x; }, play: () => { v.play().then(() => { bad = false; }, (e) => { if (e.name === 'NotAllowedError') bad = true; }); }, pause: () => v.pause(), seek: (x) => { v.currentTime = x; }, rate: (r) => { v.playbackRate = r; }, end() { v.pause(); URL.revokeObjectURL(v.src); v.remove(); } }) : no()); v.onerror = no; });
+}
+let ytApi; const loadYt = () => (ytApi ||= new Promise((ok, no) => { window.onYouTubeIframeAPIReady = ok; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytApi = null; no(); }; document.head.append(s); }));
+async function ytPlayer(id) {
+  await loadYt(); return new Promise((ok, no) => { const d = document.createElement('div'); $('#pl').replaceChildren(d); let cue = 0;
+    const p = new YT.Player(d, { videoId: id, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, fs: document.fullscreenEnabled ? 0 : 1, origin: location.origin }, events: {
+      onReady: () => { const st = () => p.getPlayerState(), idle = () => [-1, 5].includes(st()); ok({ el: null, step: 0.25, act: () => ({ 0: 'pause', 1: 'play', 2: 'pause', 3: 'buf' })[st()] || 'none', time: () => (st() === 5 ? cue : p.getCurrentTime() || 0), dur: () => p.getDuration(), vol: (x) => p.setVolume(x * 100), play: () => p.playVideo(), pause: () => { if (!idle()) p.pauseVideo(); }, seek: (x) => { if (idle() && !sync.want) { cue = x; p.cueVideoById({ videoId: id, startSeconds: x }); } else p.seekTo(x, true); }, rate: (r) => p.setPlaybackRate(r), end: () => p.destroy() }); },
+      onError: (e) => { note(t([101, 150, 153].includes(e.data) ? 'noE' : 'noV')); picking = true; draw(); no(); } } }); });
+}
+// Film boshqa saytda: pleyer o'rnida umumiy soat, har o'zgarishda signal
+function beep(f, ms = 160) { try { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = 0.22; o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + ms / 1000); } catch { /* ovozsiz */ } }
+const hms = (x) => { x = Math.floor(x); return [Math.floor(x / 3600), Math.floor(x / 60) % 60, x % 60].map((n) => String(n).padStart(2, '0')).join(':'); };
+function timerPlayer() {
+  const el = document.createElement('div'); el.className = 'clock'; el.innerHTML = '<p></p><b></b><small></small>'; const [say, big, small] = el.children; let x = 0, at = 0, on = false, word = 'tmAt', left = 0;
+  const time = () => (on ? x + Math.max(0, performance.now() - at) / 1000 : x), iv = setInterval(() => { const l = on ? Math.ceil((at - performance.now()) / 1000) : 0; if (l !== left) { if (l > 0) beep(520); else if (on) beep(1040, 420); left = l; } big.textContent = l > 0 ? l : hms(time()); say.textContent = l > 0 ? '' : t(word); small.textContent = t('tmN'); }, 100);
+  return { el, step: 0.06, act: () => (on ? 'play' : 'pause'), time, dur: () => 36000, vol() {}, rate() {}, play() { if (!on) { on = true; word = 'tmGo'; at = performance.now() + 3000; left = 0; } }, pause() { if (on) { x = time(); on = false; word = 'tmSt'; beep(300, 420); } }, seek(v) { x = v; word = 'tmAt'; if (on) at = performance.now() + 3000; }, end() { clearInterval(iv); } };
+}
+let cur = null;
+async function mount(make) { const my = ++gen; cur?.end(); cur = null; $('#pl').replaceChildren(); try { const p = await make(); if (my !== gen) return p.end(); cur = p; p.vol(vol.f / 100); if (p.el) $('#pl').replaceChildren(p.el); picking = false; sync.ready(p); return p; } catch { if (my === gen) draw(); return null; } }
+function onSrc(s) { picking = false; if (s.type === 'yt') mount(() => ytPlayer(s.id)); else if (s.type === 'url') mount(() => videoPlayer(s.url).catch(() => { note(t('badL')); picking = true; throw 0; })); else if (s.type === 'timer') mount(async () => timerPlayer()); else { gen++; cur?.end(); cur = null; $('#pl').replaceChildren(); } draw(); }
+$('#ytF').onsubmit = (e) => { e.preventDefault(); const id = Sinx.yt($('#yt').value); const url = id ? '' : Sinx.link($('#yt').value); if (!id && !url) return note(t('badU')); $('#yt').value = ''; sync.setSrc(id ? { type: 'yt', id } : { type: 'url', url }); };
+$('#file').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; let p; try { p = await videoPlayer(f); } catch { return note(t('badF')); }
+  const s = sync.S.src, join = s?.type === 'file' && !sync.p && !picking; if (join) { if (Math.abs(s.dur - p.dur()) > 2) note(t('diffF')); } else sync.setSrc({ type: 'file', name: f.name.slice(0, 200), dur: p.dur() }); mount(async () => p);
+};
+$('#timer').onclick = () => sync.setSrc({ type: 'timer', k: rnd(6) });
+$('#other').onclick = () => { picking = !picking; if (picking && sync.S.playing) sync.user(false, sync.here()); draw(); };
+$('#play').onclick = () => { picking = false; if (sync.S.playing) sync.user(false, sync.here()); else sync.toggle(); draw(); }; $('#b10').onclick = () => sync.jump(-10); $('#f10').onclick = () => sync.jump(10);
+$('#holdB').onclick = () => { if (sync.blocked) { sync.blocked = false; sync.drive(null); } else sync.user(true, sync.here()); draw(); };
+$('#full').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('#screen').requestFullscreen(); };
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && sync.p && !$('#room').hidden && !e.target.closest('input,button,video')) { e.preventDefault(); $('#play').click(); } });
+
+/* Aloqa */
+let net = null, rtts = [];
+const send = (m) => net?.send(m), sid = (() => { try { const x = sessionStorage.getItem('bk-sid') || rnd(16); sessionStorage.setItem('bk-sid', x); return x; } catch { return rnd(16); } })();
+function start() {
+  fr.st = 'conn'; let told = false;
+  net = new Aloqa(code, sid, {
+    hi: () => ({ name: $('#nm').value, mic: mic.on }),
+    up(m) { rtts = []; fr.name = String(m.name || '').slice(0, 24); fr.mic = !!m.mic; fr.st = 'in'; sync.host = net.host; note(t('came', fr.name || t('friend'))); sync.link(true); draw(); },
+    down() { fr.st = 'lost'; fr.mic = false; $('#voice').srcObject = null; note(t('left', fr.name || t('friend'))); sync.link(false); draw(); },
+    voice(s) { $('#voice').srcObject = s; $('#voice').play().catch(() => {}); if (fixed && ac) { gain?.disconnect(); gain = ac.createGain(); ac.createMediaStreamSource(s).connect(gain).connect(ac.destination); $('#voice').muted = true; } setVol(); meter(s, '#fr'); },
+    full() { fr.st = 'away'; note(t('fullR')); draw(); },
+    rtc(s) { if (s === 'open') rtts = []; if (s === 'novoice' && !told) { told = true; note(t('noVo')); } },
+    msg(m) {
+      if (m.t === 'ping') send({ t: 'pong', c: m.c }); else if (m.t === 'pong') { rtts = [...rtts, performance.now() - m.c].filter((x) => x >= 0).slice(-6); if (rtts.length) sync.lat = Math.min(...rtts) / 2000; }
+      else if (m.t === 'mic') { fr.mic = !!m.on; draw(); } else if (m.t === 'say') note(String(m.x).slice(0, 500), 'fr'); else if (m.t === 'em') { if (EM.includes(m.x)) fly(m.x); } else sync.get(m);
+    },
+  });
+  setTimeout(() => { if (!net.net) note(t('noNet')); if (fr.st === 'conn') { fr.st = 'away'; draw(); } }, 15000);
+}
+setInterval(() => sync.tick(), 2000);
+setInterval(() => sync.poll(), 200);
+
+/* Ovoz */
+const mic = { on: false, s: null }; let ac;
+$('#mic').onclick = async () => {
+  if (!mic.s) { try { mic.s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); } catch { return note(t('noMic')); } mic.on = true; net?.mic(mic.s.getAudioTracks()[0]); meter(mic.s, '#me'); note(t('head')); } else mic.on = !mic.on;
+  mic.s.getTracks().forEach((x) => { x.enabled = mic.on; }); send({ t: 'mic', on: mic.on }); draw();
+};
+/* Film va do'st ovozi alohida. iPhone'da saytlarga ovozni o'zgartirish yopiq: do'st ovozi WebAudio orqali, film esa telefon tugmasi bilan */
+const vol = { f: +(mem.get('vf') ?? 100), v: +(mem.get('vv') ?? 100) }, fixed = (() => { const a = document.createElement('audio'); a.volume = 0.5; return a.volume !== 0.5; })(); let gain = null;
+function setVol() { cur?.vol(vol.f / 100); if (gain) gain.gain.value = vol.v / 100; else $('#voice').volume = vol.v / 100; for (const [i, k] of [['#volF', 'f'], ['#volV', 'v']]) { $(i).value = vol[k]; $(i).style.setProperty('--v', vol[k] + '%'); } }
+for (const [i, k, n] of [['#volF', 'f', 'vf'], ['#volV', 'v', 'vv']]) $(i).oninput = (e) => { vol[k] = +e.target.value; mem.set(n, vol[k]); setVol(); };
+$('#vF').hidden = fixed; $('#mixB').onclick = () => { const o = $('#mix').classList.toggle('open'); $('#mixB').setAttribute('aria-expanded', o); };
+const meters = {}; function meter(s, el) { try { ac ||= new AudioContext(); ac.resume(); const a = ac.createAnalyser(); a.fftSize = 512; ac.createMediaStreamSource(s).connect(a); clearInterval(meters[el]); const b = new Uint8Array(256); meters[el] = setInterval(() => { a.getByteFrequencyData(b); $(el).classList.toggle('talk', b.reduce((x, y) => x + y, 0) / 256 > 14); }, 150); } catch { /* ko'rsatkichsiz ham ishlaydi */ } }
+
+/* Chat */
+const EM = ['😂', '😱', '😭', '❤️', '🔥', '👏'];
+function fly(x) { const s = document.createElement('span'); s.textContent = x; s.style.left = 10 + Math.random() * 78 + '%'; $('#fly').append(s); setTimeout(() => s.remove(), 2600); }
+EM.forEach((x) => { const b = document.createElement('button'); b.textContent = x; b.onclick = () => { fly(x); send({ t: 'em', x }); }; $('#em').append(b); });
+$('#say').onsubmit = (e) => { e.preventDefault(); const x = $('#msg').value.trim(); if (!x) return; $('#msg').value = ''; note(x, 'my'); send({ t: 'say', x }); };
+$('#inv').onclick = async () => { const url = location.href; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); note(t('copied')); } } catch (e) { if (e.name !== 'AbortError') note(url); } };
+$$('[data-l]').forEach((b) => { b.onclick = () => { lang = b.dataset.l; mem.set('lang', lang); words(); }; });
+$('#nm').value = mem.get('name') || '';
+$('#join').onsubmit = (e) => { e.preventDefault(); const n = $('#nm').value.trim(); if (!n) return; $('#nm').value = n; mem.set('name', n); if (!code) { code = rnd(10); history.replaceState(null, '', '#' + code); } $('#code').textContent = ''; $('#home').hidden = true; $('#room').hidden = false; navigator.wakeLock?.request('screen').catch(() => {}); try { ac = new AudioContext(); } catch { /* yo'q */ } setVol(); start(); draw(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#room').hidden) navigator.wakeLock?.request('screen').catch(() => {}); });
+addEventListener('pagehide', () => net?.bye());
+addEventListener('hashchange', () => location.reload());
+words();
+// Hub: faqat tasodifiy qurilma raqami, shaxsiy ma'lumotsiz
+if (/github\.io$/.test(location.hostname)) { const d = mem.get('d') || rnd(20); mem.set('d', d); fetch('https://multilevel-speaking-dr7o.onrender.com/hub/ping', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: 'birga-kino', d }) }).catch(() => {}); }
